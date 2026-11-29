@@ -1,0 +1,24 @@
+{
+  "slug": "EIsTranscendental",
+  "issue": "TuriMath/e-is-transcendental#1",
+  "tier": 2,
+  "source": "Wikipedia, \"Transcendental number\" (Hermite 1873); Freek Wiedijk, Formalizing 100 Theorems, item 67",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": [
+    "LindemannWeierstrass.exp_polynomial_approx",
+    "FloorSemiring.tendsto_pow_div_factorial_atTop",
+    "Nat.exists_infinite_primes",
+    "Int.Prime.dvd_mul'",
+    "Polynomial.aeval_eq_sum_range",
+    "Polynomial.X_mul_divX_add",
+    "Polynomial.natDegree_divX_eq_natDegree_tsub_one",
+    "Polynomial.aeval_algebraMap_apply",
+    "Complex.exp_nat_mul"
+  ],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Hermite's argument with f = (X-1)...(X-N). The analytic estimate (integration by parts, |n_p e^k - p g_p(k)| <= c^p/(p-1)!) comes from Mathlib's LindemannWeierstrass.exp_polynomial_approx, which is groundwork, not a statement of e's transcendence. Our part: the arithmetic (p does not divide M = n_p a_0 + p * sum a_k g_p(k), so |M| >= 1), the limit c^p/(p-1)! -> 0 that makes |M| < 1, and the reduction to a_0 != 0 by dividing out powers of X. Compiled on the first try apart from small fixes: a push_cast that was missing on a hypothesis, and a gcongr replaced by explicit monotonicity lemmas."
+}

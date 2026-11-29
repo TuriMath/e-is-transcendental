@@ -2,3 +2,4 @@
 import Theorems.EIsTranscendental.A
 import Theorems.EIsTranscendental.B
 import Theorems.EIsTranscendental.Equiv
+import Theorems.EIsTranscendental.Proof
