@@ -1,27 +1,20 @@
-# <Theorem name>
+# e is transcendental
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+e is not a root of any non-zero polynomial with integer coefficients.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Transcendental number"; Freek Wiedijk, *Formalizing 100 Theorems*, item 67.
+**Status:** verified, Tier 2.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/EIsTranscendental/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+Hermite's argument with f = (X-1)...(X-N). The analytic estimate (integration by parts, |n_p e^k - p g_p(k)| <= c^p/(p-1)!) comes from Mathlib's LindemannWeierstrass.exp_polynomial_approx, which is groundwork, not a statement of e's transcendence. Our part: the arithmetic (p does not divide M = n_p a_0 + p * sum a_k g_p(k), so |M| >= 1), the limit c^p/(p-1)! -> 0 that makes |M| < 1, and the reduction to a_0 != 0 by dividing out powers of X. Compiled on the first try apart from small fixes: a push_cast that was missing on a hypothesis, and a gcongr replaced by explicit monotonicity lemmas.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
-
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +22,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
