@@ -1,6 +1,6 @@
 # e is transcendental
 
-e is not a root of any non-zero polynomial with rational coefficients.
+e is not a root of any non-zero polynomial with integer coefficients.
 
 **Source:** Wikipedia, "Transcendental number"; Freek Wiedijk, *Formalizing 100 Theorems*, item 67.
 **Status:** verified, Tier 2.
